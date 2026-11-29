@@ -63,18 +63,18 @@ insert_patient_data(patient1)
 
 
 
-from pydantic import BaseModel, EmailStr, AnyUrl
+from pydantic import BaseModel, EmailStr, AnyUrl, Field
 from typing import List, Dict, Optional
 
 
 class Patient(BaseModel):
-    name: str
+    name: str = Field(max_length=50)
     email: EmailStr
     linkedin: AnyUrl
-    age: int
-    weight: float
+    age: int = Field(gt=0, lt=120)
+    weight: float = Field(gt=0)
     married: Optional[bool] = False
-    allergies: Optional[List[str]] = None
+    allergies: Optional[List[str]] = Field(max_length=5) # 5 se jyada add nhi kar payega
     contact_details: Dict[str, str]
 
 
@@ -90,10 +90,10 @@ def insert_patient_data(patient: Patient):
 
 patient_info = {
     'name': 'mr aj',
-    'email': 'abc@gmail.com',
-    'linkedin':'http://linkedin.com/123',
-    'age': '22',
-    'weight': '55.5',
+    'email': 'abc@gmail.com', # @ cant remove
+    'linkedin':'http://linkedin.com/123', #http cant remove
+    'age': '22', # not minua and 120 se jyada
+    'weight': '55.5', # minus not working 
     'married': True,
     'contact_details': {'phone': '1234567890'}
 }
