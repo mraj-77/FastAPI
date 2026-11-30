@@ -116,7 +116,7 @@ class Patient(BaseModel):
     email: EmailStr
     linkedin: AnyUrl
     age: int = Field(gt=0, lt=120)
-    weight: float = Field(gt=0)
+    weight: Annotated[float, Field(gt=0, strict=True)]
     married: Annotated[bool, Field(default=None, description='is the patient married or not?')]
     allergies: Annotated[Optional[List[str]] , Field(default=None, max_length=5)]
     contact_details: Dict[str, str]
@@ -137,10 +137,12 @@ patient_info = {
     'email': 'abc@gmail.com', # @ cant remove
     'linkedin':'http://linkedin.com/123', #http cant remove
     'age': '22', # not minua and 120 se jyada
-    'weight': '55.5', # minus not working 
+    'weight': 55.5, # not accept string value
     'married': True,
     'contact_details': {'phone': '1234567890'}
 }
 
 patient1 = Patient(**patient_info)
 insert_patient_data(patient1)
+
+
