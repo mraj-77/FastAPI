@@ -29,6 +29,7 @@ insert_patient_data(patient1)
 
 
 #####     Optional     #####
+
 from typing import List, Dict, Optional
 
 
