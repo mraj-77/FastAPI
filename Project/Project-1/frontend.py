@@ -36,7 +36,7 @@ if st.button("Predict Premium Category"):
             result = response.json()
 
             st.success(
-                f"Predicted Insurance Premium Category: **{result['predicted_category']}**"
+                f"Predicted Insurance Premium Category: **{result['response']}**"
             )
         else:
             st.error(f"API Error: {response.status_code}")
